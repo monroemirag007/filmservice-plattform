@@ -1,0 +1,45 @@
+# Lokale Entwicklung UND Vorlage für Self-Hosting: Postgres 16 + S3-kompatibler Speicher (MinIO).
+# Start:  docker compose up -d   →   npm run db:migrate   →   npm run db:create-login-role
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: filmservice
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d filmservice"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    # MinIO veröffentlicht keine Community-Images mehr bei Docker Hub. Der Dateispeicher wird erst in
+    # Phase 6 (Dateifreigaben) gebraucht; bis dahin optional: `docker compose --profile storage up -d`.
+    # Offene Entscheidung Phase 6: S3-kompatible Alternative für lokal/Self-Hosting (z. B. Garage, SeaweedFS).
+    profiles: ["storage"]
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  # Fängt alle ausgehenden E-Mails ab (Web-Oberfläche: http://localhost:8025)
+  # Nutzung: MAIL_TRANSPORT=smtp://localhost:1025
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pgdata:
+  miniodata:

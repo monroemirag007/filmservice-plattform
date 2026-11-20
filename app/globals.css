@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Designsprache "Cinematic Sense" (übernommen aus dem Lovable-Entwurf, 18.11.2026):
+ * Nachtblau als Grund, hellgraue Schrift, Gold als einziger Akzent, Michroma für Marke und Überschriften, Manrope für Text.
+ * Werte in OKLCH, 1:1 aus dem Entwurf. Token-Namen bleiben die bisherigen, damit bestehende Seiten weiter passen.
+ */
+@theme {
+  --color-bg: oklch(19% 0.045 262);
+  --color-surface: oklch(23.5% 0.045 262);
+  --color-surface-2: oklch(28% 0.042 262);
+  --color-sidebar: oklch(16.5% 0.042 262);
+  --color-line: oklch(33% 0.04 262);
+  --color-text: oklch(91% 0.006 262); /* hellgrau, leicht kühl passend zum Nachtblau */
+  --color-muted: oklch(72% 0.012 262); /* gedämpftes Grau */
+  --color-accent: oklch(81% 0.105 84);
+  --color-accent-ink: oklch(19% 0.045 262);
+  --color-danger: oklch(62% 0.19 25);
+  --color-ok: oklch(68% 0.13 155);
+  --color-warn: oklch(79% 0.14 70);
+
+  /* Schriften kommen über next/font (selbst gehostet, keine Anfragen an Google aus dem Browser) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-michroma), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* Komponentenklassen als @utility, damit sie untereinander per @apply kombinierbar sind (Tailwind 4) */
+@utility card {
+  @apply rounded-xl border border-line bg-surface p-6;
+  box-shadow: 0 24px 60px -24px oklch(5% 0.03 262 / 0.85);
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-text;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-muted/60 focus:border-accent;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink hover:brightness-105;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-bg text-text hover:bg-surface-2;
+}
+@utility btn-danger {
+  @apply btn border border-danger/40 text-danger hover:bg-danger/10;
+}
+@utility error {
+  @apply rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger;
+}
+@utility notice {
+  @apply rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-accent;
+}
+@utility eyebrow {
+  @apply text-xs tracking-[0.3em] text-muted uppercase;
+}
+@utility bg-night {
+  background: linear-gradient(180deg, oklch(22% 0.05 262), oklch(17% 0.04 262));
+}
