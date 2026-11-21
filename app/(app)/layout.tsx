@@ -11,7 +11,7 @@ const nav = [
   { href: "/projects", label: "Meine Projekte" },
   { href: "/services", label: "Services" },
   { href: "/providers", label: "Anbieter" },
-  { href: "/inquiries", label: "Vermittlungen", soon: true },
+  { href: "/inquiries", label: "Vermittlungen" },
   { href: "/settings/team", label: "Unternehmen & Team" },
   { href: "/settings/security", label: "Sicherheit" },
   { href: "/privacy", label: "Daten & Datenschutz", soon: true },

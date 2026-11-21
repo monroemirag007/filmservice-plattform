@@ -3,6 +3,7 @@ import { getAppContext } from "@/lib/session";
 import { withRequestContext } from "@/infra/db/context";
 import { listProjects } from "@/domain/projects/service";
 import { companyNeedsOverview } from "@/domain/needs/service";
+import { openInquiryCount } from "@/domain/matching/service";
 import { canManageMembers } from "@/domain/access/policies";
 import { PHASE_KEYS, PHASE_LABELS } from "@/domain/projects/catalog";
 
@@ -11,9 +12,10 @@ export const metadata = { title: "Dashboard" };
 export default async function DashboardPage() {
   const ctx = await getAppContext();
   const company = ctx.activeCompany!;
-  const { projects, overview } = await withRequestContext({ userId: ctx.user.id }, async (tx) => ({
+  const { projects, overview, openInquiries } = await withRequestContext({ userId: ctx.user.id }, async (tx) => ({
     projects: await listProjects(tx, company.id),
     overview: await companyNeedsOverview(tx, { userId: ctx.user.id }, company.id),
+    openInquiries: await openInquiryCount(tx, company.kind === "provider" ? { providerCompanyId: company.id } : { companyId: company.id }),
   }));
   const active = projects.filter((p) => p.status === "active");
   const nextSteps = overview.perProject
@@ -32,7 +34,7 @@ export default async function DashboardPage() {
           [
             ["Aktive Projekte", String(active.length), null],
             ["Offene Anforderungen", String(overview.openCount), null],
-            ["Laufende Vermittlungen", "–", "ab Phase 6"],
+            ["Laufende Vermittlungen", String(openInquiries), null],
           ] as const
         ).map(([label, value, hint]) => (
           <div key={label} className="card">

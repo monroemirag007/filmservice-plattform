@@ -349,6 +349,49 @@ export const providerQualifications = pgTable("provider_qualifications", {
   evidenceUrl: text("evidence_url"),
 });
 
+// ---------------------------------------------------------------- Vermittlung (Phase 6)
+export const matches = pgTable("matches", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull(),
+  requirementId: uuid("requirement_id").notNull(),
+  serviceCategoryId: uuid("service_category_id").notNull(),
+  providerId: uuid("provider_id").notNull(),
+  score: smallint("score").notNull(),
+  reasons: jsonb("reasons").$type<string[]>().notNull().default([]),
+  status: text("status", { enum: ["suggested", "shortlisted", "dismissed", "contacted"] }).notNull().default("suggested"),
+  engineVersion: text("engine_version").notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const inquiries = pgTable("inquiries", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  matchId: uuid("match_id"),
+  projectId: uuid("project_id").notNull(),
+  providerId: uuid("provider_id").notNull(),
+  senderUserId: uuid("sender_user_id"),
+  sharedFields: text("shared_fields").array().notNull().default([]),
+  sharedSnapshot: jsonb("shared_snapshot").$type<Record<string, unknown>>().notNull().default({}),
+  message: text("message"),
+  status: text("status", { enum: ["draft", "sent", "viewed", "accepted", "declined", "in_contact", "closed"] }).notNull().default("draft"),
+  outcome: text("outcome", { enum: ["won", "lost", "no_response"] }),
+  sentAt: ts("sent_at"),
+  respondedAt: ts("responded_at"),
+  closedAt: ts("closed_at"),
+  commissionEligible: boolean("commission_eligible").notNull().default(false),
+  customerFeedback: jsonb("customer_feedback").$type<{ rating?: number; comment?: string } | null>(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const inquiryMessages = pgTable("inquiry_messages", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  inquiryId: uuid("inquiry_id").notNull(),
+  authorUserId: uuid("author_user_id"),
+  body: text("body").notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
+
 // ---------------------------------------------------------------- Audit
 export const auditLog = pgTable("audit_log", {
   id: bigint("id", { mode: "number" }).primaryKey(),

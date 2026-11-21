@@ -15,6 +15,7 @@ export default async function ProjectLayout({ children, params }: { children: Re
   const tabs = [
     { href: `/projects/${id}`, label: "Übersicht" },
     { href: `/projects/${id}/needs`, label: "Anforderungen" },
+    { href: `/projects/${id}/inquiries`, label: "Vermittlungen" },
     { href: `/projects/${id}/team`, label: "Team" },
     ...(project.access.canViewFinancials ? [{ href: `/projects/${id}/financials`, label: "Finanzen" }] : []),
     ...(project.access.canEdit ? [{ href: `/projects/${id}/edit`, label: "Bearbeiten" }] : []),

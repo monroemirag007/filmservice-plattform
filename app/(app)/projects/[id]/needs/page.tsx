@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { withRequestContext } from "@/infra/db/context";
 import { serviceCategories } from "@/infra/db/schema";
@@ -38,6 +39,9 @@ function RequirementItem({ r, projectId, canEdit }: { r: RequirementRow; project
           <p className={`mt-0.5 text-xs ${overdue(r.dueDate) && r.status !== "done" ? "text-danger" : "text-muted"}`}>
             Frist: {fmt(r.dueDate)}{overdue(r.dueDate) && r.status !== "done" ? " (überfällig)" : ""}
           </p>
+        )}
+        {r.serviceCategoryId && r.status !== "done" && (
+          <Link href={`/projects/${projectId}/needs/${r.id}`} className="mt-1 inline-block text-xs text-accent hover:underline">Anbieter finden →</Link>
         )}
       </div>
       {canEdit && (

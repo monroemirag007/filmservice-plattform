@@ -18,6 +18,8 @@
 | 21.11.2026 | Verifizierung | Fünf Pflichtkriterien: Unternehmensidentität, fachliche Qualifikation, Branchenrelevanz, rechtliche und wirtschaftliche Seriosität, professionelle Zusammenarbeit |
 | 21.11.2026 | Startbereiche | Medienrecht, Filmversicherung, Steuerberatung, Förderberatung, Equipment, Locations, Postproduktion, Produktionsdienstleister, Distribution, Film Commission |
 | 21.11.2026 | E7, E9 | Selbstregistrierung mit Freigabe; Partner nur gekennzeichnet, kein Ranking-Vorteil |
+| 21.11.2026 | E8 | Nachrichtenverlauf auf der Plattform (Anbieter mit Konto); ohne Konto per E-Mail mit direktem Antwortweg |
+| 21.11.2026 | E10 | Dateifreigaben verschoben, bis der Dateispeicher (Ersatz für MinIO) gewählt ist |
 
 ## Offen
 
