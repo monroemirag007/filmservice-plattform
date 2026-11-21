@@ -4,9 +4,13 @@ import type { Tx } from "@/infra/db/context";
 import { companies, companyInvitations, companyMemberships, users } from "@/infra/db/schema";
 import { canChangeMember, canInviteWithRole, type CompanyRole } from "@/domain/access/policies";
 import { generateToken, hashToken } from "@/domain/shared/tokens";
+import { writeAudit } from "@/domain/shared/audit";
 
-/** Fachliche Fehler, die dem Benutzer angezeigt werden dürfen. */
-export class DomainError extends Error {}
+export { writeAudit };
+
+
+import { DomainError } from "@/domain/shared/errors";
+export { DomainError };
 
 export const INVITATION_TTL_DAYS = 7;
 
@@ -179,17 +183,4 @@ export async function removeMember(
     .delete(companyMemberships)
     .where(and(eq(companyMemberships.companyId, args.companyId), eq(companyMemberships.userId, args.targetUserId)));
   await writeAudit(tx, "company.member_removed", args.companyId, "user", args.targetUserId);
-}
-
-export async function writeAudit(
-  tx: Tx,
-  action: string,
-  companyId: string | null,
-  entityType: string | null,
-  entityId: string | null,
-  metadata: Record<string, unknown> = {},
-) {
-  await tx.execute(
-    sql`select app.write_audit(${action}, ${companyId}::uuid, ${entityType}, ${entityId}::uuid, ${JSON.stringify(metadata)}::jsonb)`,
-  );
 }

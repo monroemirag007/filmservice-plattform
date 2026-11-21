@@ -1,38 +1,73 @@
 import Link from "next/link";
 import { getAppContext } from "@/lib/session";
+import { withRequestContext } from "@/infra/db/context";
+import { listProjects } from "@/domain/projects/service";
+import { canManageMembers } from "@/domain/access/policies";
+import { PHASE_KEYS, PHASE_LABELS } from "@/domain/projects/catalog";
 
 export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const ctx = await getAppContext();
   const company = ctx.activeCompany!;
+  const projects = await withRequestContext({ userId: ctx.user.id }, (tx) => listProjects(tx, company.id));
+  const active = projects.filter((p) => p.status === "active");
+
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <header>
         <p className="text-sm text-muted">{company.name}</p>
-        <h1 className="text-2xl font-semibold">Guten Tag, {ctx.user.name.split(" ")[0]}</h1>
+        <h1 className="text-2xl">Guten Tag, {ctx.user.name.split(" ")[0]}</h1>
       </header>
 
       <section className="grid gap-4 md:grid-cols-3">
-        {[
-          ["Aktive Projekte", "–"],
-          ["Offene Anforderungen", "–"],
-          ["Laufende Vermittlungen", "–"],
-        ].map(([label, value]) => (
+        {(
+          [
+            ["Aktive Projekte", String(active.length), null],
+            ["Offene Anforderungen", "–", "ab Phase 4"],
+            ["Laufende Vermittlungen", "–", "ab Phase 6"],
+          ] as const
+        ).map(([label, value, hint]) => (
           <div key={label} className="card">
             <div className="text-sm text-muted">{label}</div>
-            <div className="mt-2 text-3xl font-semibold">{value}</div>
+            <div className="mt-2 font-display text-3xl tabular-nums">{value}</div>
+            {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
           </div>
         ))}
       </section>
 
-      <section className="card">
-        <h2 className="font-semibold">Nächste Schritte</h2>
-        <p className="mt-2 text-sm text-muted">
-          Projektverwaltung, Bedarfserkennung und Vermittlung folgen in den nächsten Entwicklungsphasen. Bis dahin kannst du
-          dein <Link href="/settings/team" className="text-accent hover:underline">Team einladen</Link> und die{" "}
-          <Link href="/settings/security" className="text-accent hover:underline">Zwei-Faktor-Anmeldung</Link> einrichten.
-        </p>
+      <section className="card space-y-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-lg">Projekte nach Phase</h2>
+          <Link href="/projects" className="text-sm text-accent hover:underline">Alle Projekte</Link>
+        </div>
+        {active.length ? (
+          <ul className="divide-y divide-line">
+            {active.map((p) => {
+              const idx = p.phaseKey ? PHASE_KEYS.indexOf(p.phaseKey) : -1;
+              return (
+                <li key={p.id}>
+                  <Link href={`/projects/${p.id}`} className="grid gap-2 py-3 sm:grid-cols-[1fr_2fr] sm:items-center">
+                    <span className="text-sm text-text">{p.title}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="flex flex-1 gap-1">
+                        {PHASE_KEYS.map((k, i) => (
+                          <span key={k} className={`h-1.5 flex-1 rounded-full ${i < idx ? "bg-accent/50" : i === idx ? "bg-accent" : "bg-surface-2"}`} />
+                        ))}
+                      </span>
+                      <span className="w-28 text-right text-xs text-muted">{p.phaseKey ? PHASE_LABELS[p.phaseKey] : "–"}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted">
+            Noch kein aktives Projekt.{" "}
+            {canManageMembers(company.role) && <Link href="/projects/new" className="text-accent hover:underline">Jetzt ein Filmprojekt anlegen</Link>}
+          </p>
+        )}
       </section>
     </div>
   );

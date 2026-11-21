@@ -8,7 +8,7 @@ import { Brand } from "@/components/brand";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/projects", label: "Meine Projekte", soon: true },
+  { href: "/projects", label: "Meine Projekte" },
   { href: "/services", label: "Services", soon: true },
   { href: "/providers", label: "Anbieter", soon: true },
   { href: "/inquiries", label: "Vermittlungen", soon: true },
@@ -58,7 +58,30 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <SignOutButton className="mt-3 text-xs text-muted hover:text-text" />
         </div>
       </aside>
-      <main className="min-w-0 flex-1 px-4 py-8 md:px-10">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Handy & schmale Fenster: Kopfzeile mit aufklappbarem Menü (die Seitenleiste ist dort ausgeblendet) */}
+        <details className="group border-b border-line bg-sidebar md:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <Brand href="/dashboard" tagline={false} />
+            <span className="rounded-lg border border-line px-3 py-1.5 text-sm text-muted group-open:text-accent">
+              <span className="group-open:hidden">Menü</span>
+              <span className="hidden group-open:inline">Schließen</span>
+            </span>
+          </summary>
+          <nav className="space-y-0.5 px-3 pb-3" aria-label="Hauptnavigation">
+            <p className="px-3 pb-2 text-xs text-muted">{ctx.activeCompany.name} · {companyRoleLabel[ctx.activeCompany.role]}</p>
+            {nav
+              .filter((item) => !item.soon)
+              .map((item) => (
+                <Link key={item.href} href={item.href} className="block rounded-lg px-3 py-2 text-sm text-text hover:bg-surface-2">
+                  {item.label}
+                </Link>
+              ))}
+            <SignOutButton className="block px-3 py-2 text-sm text-muted hover:text-text" />
+          </nav>
+        </details>
+        <main className="min-w-0 flex-1 px-4 py-8 md:px-10">{children}</main>
+      </div>
     </div>
   );
 }

@@ -44,7 +44,7 @@ h3 {
 
 /* Komponentenklassen als @utility, damit sie untereinander per @apply kombinierbar sind (Tailwind 4) */
 @utility card {
-  @apply rounded-xl border border-line bg-surface p-6;
+  @apply rounded-xl border border-line bg-surface p-4 sm:p-6;
   box-shadow: 0 24px 60px -24px oklch(5% 0.03 262 / 0.85);
 }
 @utility label {

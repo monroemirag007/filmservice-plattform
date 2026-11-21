@@ -33,7 +33,7 @@ beforeAll(async () => {
       "insert into projects (id, company_id, title, project_type, current_phase_id, budget_band) values ($1, $2, 'Sommernacht', 'feature', $3, '500k_1m')",
       [project, alpha, phase!.id],
     );
-    await tx.query("insert into project_financials (project_id, budget_total_cents) values ($1, 80000000)", [project]);
+    await tx.query("insert into project_financials (project_id, budget_total_enc) values ($1, 'v1:test')", [project]);
   });
 });
 afterAll(() => t.close());

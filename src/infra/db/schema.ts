@@ -13,6 +13,7 @@ import {
   bigint,
   boolean,
   char,
+  date,
   integer,
   jsonb,
   pgTable,
@@ -170,6 +171,79 @@ export const serviceCategories = pgTable("service_categories", {
   description: text("description"),
   active: boolean("active").notNull(),
   sortOrder: smallint("sort_order").notNull(),
+});
+
+// ---------------------------------------------------------------- Projekte (Phase 3)
+export const projects = pgTable("projects", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  companyId: uuid("company_id").notNull(),
+  title: text("title").notNull(),
+  projectType: text("project_type").notNull(),
+  genres: text("genres").array().notNull(),
+  currentPhaseId: uuid("current_phase_id"),
+  status: text("status", { enum: ["active", "on_hold", "completed", "deletion_pending"] }).notNull().default("active"),
+  plannedStart: date("planned_start", { mode: "string" }),
+  plannedEnd: date("planned_end", { mode: "string" }),
+  budgetBand: text("budget_band").notNull(),
+  distributionChannels: text("distribution_channels").array().notNull(),
+  description: text("description"),
+  createdBy: uuid("created_by"),
+  completedAt: ts("completed_at"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const projectCountries = pgTable(
+  "project_countries",
+  {
+    projectId: uuid("project_id").notNull(),
+    countryCode: char("country_code", { length: 2 }).notNull(),
+    role: text("role", { enum: ["primary", "coproduction", "shooting"] }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.projectId, t.countryCode, t.role] })],
+);
+
+export const projectLocations = pgTable("project_locations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull(),
+  countryCode: char("country_code", { length: 2 }).notNull(),
+  region: text("region"),
+  city: text("city"),
+  description: text("description"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
+
+export const projectMembers = pgTable(
+  "project_members",
+  {
+    projectId: uuid("project_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    projectRole: text("project_role", { enum: ["lead", "editor", "viewer"] }).notNull(),
+    canViewFinancials: boolean("can_view_financials").notNull().default(false),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.projectId, t.userId] })],
+);
+
+export const projectFinancials = pgTable("project_financials", {
+  projectId: uuid("project_id").primaryKey(),
+  budgetTotalEnc: text("budget_total_enc"),
+  currency: char("currency", { length: 3 }).notNull(),
+  financingStatus: text("financing_status", { enum: ["open", "partial", "secured"] }).notNull().default("open"),
+  fundingSummaryEnc: text("funding_summary_enc"),
+  budgetOverviewEnc: text("budget_overview_enc"),
+  updatedBy: uuid("updated_by"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const projectPhaseHistory = pgTable("project_phase_history", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull(),
+  phaseId: uuid("phase_id").notNull(),
+  enteredAt: ts("entered_at").notNull(),
+  leftAt: ts("left_at"),
+  enteredBy: uuid("entered_by"),
 });
 
 // ---------------------------------------------------------------- Audit
