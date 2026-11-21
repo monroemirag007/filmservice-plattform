@@ -12,7 +12,9 @@
 | 21.11.2026 | Skills | Welle 1 installiert: Postgres Best Practices, shadcn/ui, Vercel React Best Practices |
 | 21.11.2026 | E6 | Nur Finanzfelder zusätzlich anwendungsseitig verschlüsselt |
 | 21.11.2026 | Pläne | Free = 1 aktives Projekt, Premium (29,90 €/Monat) = 10, Business = unbegrenzt |
-| 21.11.2026 | Projektfelder | Vorschlag wird zu Beginn von Phase 3 vorgelegt und von der Inhaberin korrigiert |
+| 21.11.2026 | Projektfelder | Freigegeben: mehrere Genres, Budget „noch offen“, geplante Auswertung |
+| 21.11.2026 | Phase 3 | Abgenommen |
+| 21.11.2026 | Regelwerk | 34 Startregeln der Bedarfserkennung fachlich geprüft, unverändert freigegeben |
 
 ## Offen
 

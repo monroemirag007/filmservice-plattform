@@ -1,5 +1,5 @@
 {
-  "$comment": "Startregelwerk der Bedarfserkennung (Entwurf 21.11.2026, fachliche Prüfung durch die Inhaberin ausstehend). Quelle der Wahrheit; eingespielt mit `npm run db:rules`. Bedingungen sind UND-verknüpft. Geänderte Regeln erhalten automatisch eine neue Version.",
+  "$comment": "Startregelwerk der Bedarfserkennung (Entwurf 21.11.2026, von der Inhaberin fachlich geprüft und unverändert freigegeben). Quelle der Wahrheit; eingespielt mit `npm run db:rules`. Bedingungen sind UND-verknüpft. Geänderte Regeln erhalten automatisch eine neue Version.",
   "rules": [
     { "key": "dev-rights-chain", "name": "Stoffrechte absichern", "category": "rights_chain", "priority": 1,
       "conditions": { "phase_in": ["development"] },
