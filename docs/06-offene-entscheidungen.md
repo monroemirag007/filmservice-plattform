@@ -1,4 +1,20 @@
-# Offene technische Entscheidungen
+# Entscheidungen
+
+## Getroffen
+
+| Datum | # | Entscheidung |
+|---|---|---|
+| 18.11.2026 | E1–E5 | Empfehlungen angenommen: Better Auth · Hetzner + Coolify · Hetzner Object Storage · DE + EN · Budget-Spanne + optional exakt |
+| 18.11.2026 | Design | Gestaltung aus dem Lovable-Entwurf übernommen (nur Design, kein Lovable-Code) |
+| 18.11.2026 | R5 (teilweise) | Name **„Cinematic Sense“**; Marken- und Domainprüfung steht noch aus |
+| 18.11.2026 | Schrift | Helle Schrift hellgrau statt creme |
+| 21.11.2026 | Google-Login | **Nicht im MVP**, später optional |
+| 21.11.2026 | Skills | Welle 1 installiert: Postgres Best Practices, shadcn/ui, Vercel React Best Practices |
+| 21.11.2026 | E6 | Nur Finanzfelder zusätzlich anwendungsseitig verschlüsselt |
+| 21.11.2026 | Pläne | Free = 1 aktives Projekt, Premium (29,90 €/Monat) = 10, Business = unbegrenzt |
+| 21.11.2026 | Projektfelder | Vorschlag wird zu Beginn von Phase 3 vorgelegt und von der Inhaberin korrigiert |
+
+## Offen
 
 Sortiert nach Dringlichkeit. **Fett** = meine Empfehlung.
 
@@ -16,7 +32,6 @@ Sortiert nach Dringlichkeit. **Fett** = meine Empfehlung.
 
 | # | Frage | Empfehlung |
 |---|---|---|
-| E6 | Umfang der anwendungsseitigen Verschlüsselung (nur Finanzfelder vs. auch Projektbeschreibungen/Nachrichten) | **Nur Finanzfelder** – Verschlüsselung erschwert Suche und Export; Rest durch RLS + Datenträgerverschlüsselung. |
 | E7 | Anbieter im MVP: nur kuratiert oder auch Selbstregistrierung | **Beides, Selbstregistrierung mit Admin-Freigabe** (Status `pending`). |
 | E8 | Kommunikation nach Anfrage: Nachrichten auf der Plattform oder Übergabe per E-Mail | **Kurzer Nachrichtenverlauf auf der Plattform**, danach direkter Kontakt – wichtig für Nachvollziehbarkeit der Vermittlung (Provision). |
 | E9 | Partnerstatus im Ranking (bezahlte Partner höher?) | **Nur gekennzeichnet, kein Ranking-Bonus im MVP** – Glaubwürdigkeit der Empfehlungen; später transparent als „Partner“ markieren. |
