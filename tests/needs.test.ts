@@ -102,6 +102,11 @@ describe("Regelwerk", () => {
     await syncRules(t.db, file); // Ausgangszustand
   });
 
+  it("speichert Bedingungen als JSON-Objekt, nicht doppelt kodiert (Regression 21.11.2026)", async () => {
+    const [row] = await t.db.query<{ n: number }>("select count(*)::int as n from need_rules where jsonb_typeof(conditions) <> 'object'");
+    expect(row!.n).toBe(0);
+  });
+
   it("nur Plattform-Admins dürfen Regeln im Benutzerkontext ändern", async () => {
     const res = (await as(alice, (tx) => tx.execute(sql`update need_rules set priority = 3 returning id`))) as unknown;
     const rows = Array.isArray(res) ? res : (res as { rows: unknown[] }).rows;

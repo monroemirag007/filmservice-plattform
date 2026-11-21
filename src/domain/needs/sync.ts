@@ -47,7 +47,7 @@ export async function syncRules(db: SqlExecutor, rules: RuleDefinition[]): Promi
       if (!old) {
         await tx.query(
           `insert into need_rules (key, name, conditions, service_category_id, phase_id, priority, rationale_de, version, active)
-           values ($1, $2, $3::jsonb, $4, $5, $6, $7, 1, true)`,
+           values ($1, $2, $3::text::jsonb, $4, $5, $6, $7, 1, true)`,
           [r.key, r.name, JSON.stringify(r.conditions), categoryId, phaseId, r.priority, r.rationale],
         );
         report.created.push(r.key);
@@ -58,7 +58,7 @@ export async function syncRules(db: SqlExecutor, rules: RuleDefinition[]): Promi
         ruleFingerprint(r);
       if (changed || !old.active) {
         await tx.query(
-          `update need_rules set name = $2, conditions = $3::jsonb, service_category_id = $4, phase_id = $5,
+          `update need_rules set name = $2, conditions = $3::text::jsonb, service_category_id = $4, phase_id = $5,
              priority = $6, rationale_de = $7, active = true, version = version + $8 where id = $1`,
           [old.id, r.name, JSON.stringify(r.conditions), categoryId, phaseId, r.priority, r.rationale, changed ? 1 : 0],
         );
