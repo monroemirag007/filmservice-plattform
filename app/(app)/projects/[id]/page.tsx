@@ -7,7 +7,12 @@ import {
   countryName,
   labelOf,
 } from "@/domain/projects/catalog";
+import Link from "next/link";
 import { PhaseBar, StatusControl } from "@/components/projects/project-controls";
+import { SuggestionCard } from "@/components/needs/suggestion-card";
+import { withRequestContext } from "@/infra/db/context";
+import { getNeeds } from "@/domain/needs/service";
+import { describeConditions } from "@/domain/needs/describe";
 import { changePhaseAction, setStatusAction } from "../actions";
 import { loadProject } from "./load";
 
@@ -24,7 +29,9 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 export default async function ProjectOverview({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { project: p } = await loadProject(id);
+  const { user, project: p } = await loadProject(id);
+  const needs = (await withRequestContext({ userId: user.id }, (tx) => getNeeds(tx, { userId: user.id }, id)))!;
+  const openCount = needs.requirements.filter((r) => r.status === "open" || r.status === "in_progress").length;
 
   const byCountry = new Map<string, string[]>();
   for (const c of p.countries) byCountry.set(c.code, [...(byCountry.get(c.code) ?? []), labelOf(COUNTRY_ROLES, c.role)]);
@@ -78,10 +85,24 @@ export default async function ProjectOverview({ params }: { params: Promise<{ id
 
         <aside className="space-y-6">
           <section className="card space-y-3">
-            <h2 className="text-lg">Nächste Schritte</h2>
-            <p className="text-sm text-muted">
-              Hier erscheinen ab Phase 4 die passenden Bedarfe für die Phase „{p.phaseKey ? PHASE_LABELS[p.phaseKey] : "–"}“, z. B. Versicherung oder Drehgenehmigungen.
-            </p>
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-lg">Nächste Schritte</h2>
+              <Link href={`/projects/${p.id}/needs`} className="text-xs text-accent hover:underline">Alle ({needs.suggestions.length})</Link>
+            </div>
+            {needs.suggestions.length ? (
+              <ul className="space-y-2">
+                {needs.suggestions.slice(0, 3).map((s) => (
+                  <SuggestionCard key={s.ruleId} need={s} reasons={describeConditions(s.conditions)} projectId={p.id} canEdit={p.access.canEdit} compact />
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted">Für „{p.phaseKey ? PHASE_LABELS[p.phaseKey] : "–"}“ ist alles Erkannte erledigt oder ausgeblendet.</p>
+            )}
+            {openCount > 0 && (
+              <p className="border-t border-line pt-3 text-sm">
+                <Link href={`/projects/${p.id}/needs`} className="text-text hover:text-accent">{openCount} offene Anforderung{openCount === 1 ? "" : "en"} →</Link>
+              </p>
+            )}
           </section>
           {p.access.canManage && (
             <section className="card space-y-3">

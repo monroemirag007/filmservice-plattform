@@ -246,6 +246,42 @@ export const projectPhaseHistory = pgTable("project_phase_history", {
   enteredBy: uuid("entered_by"),
 });
 
+// ---------------------------------------------------------------- Bedarfe (Phase 4)
+export const needRules = pgTable("need_rules", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  key: text("key").notNull(),
+  name: text("name").notNull(),
+  conditions: jsonb("conditions").$type<unknown>().notNull(),
+  serviceCategoryId: uuid("service_category_id").notNull(),
+  phaseId: uuid("phase_id"),
+  priority: smallint("priority").notNull(),
+  rationaleDe: text("rationale_de").notNull(),
+  rationaleEn: text("rationale_en"),
+  version: integer("version").notNull(),
+  active: boolean("active").notNull(),
+  updatedBy: uuid("updated_by"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const requirements = pgTable("requirements", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull(),
+  phaseId: uuid("phase_id"),
+  kind: text("kind", { enum: ["task", "requirement"] }).notNull().default("requirement"),
+  title: text("title").notNull(),
+  description: text("description"),
+  status: text("status", { enum: ["suggested", "open", "in_progress", "done", "dismissed"] }).notNull().default("open"),
+  dueDate: date("due_date", { mode: "string" }),
+  serviceCategoryId: uuid("service_category_id"),
+  origin: text("origin", { enum: ["manual", "rule", "ai"] }).notNull().default("manual"),
+  ruleId: uuid("rule_id"),
+  ruleVersion: integer("rule_version"),
+  assigneeUserId: uuid("assignee_user_id"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
 // ---------------------------------------------------------------- Audit
 export const auditLog = pgTable("audit_log", {
   id: bigint("id", { mode: "number" }).primaryKey(),

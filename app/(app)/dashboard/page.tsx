@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAppContext } from "@/lib/session";
 import { withRequestContext } from "@/infra/db/context";
 import { listProjects } from "@/domain/projects/service";
+import { companyNeedsOverview } from "@/domain/needs/service";
 import { canManageMembers } from "@/domain/access/policies";
 import { PHASE_KEYS, PHASE_LABELS } from "@/domain/projects/catalog";
 
@@ -10,8 +11,14 @@ export const metadata = { title: "Dashboard" };
 export default async function DashboardPage() {
   const ctx = await getAppContext();
   const company = ctx.activeCompany!;
-  const projects = await withRequestContext({ userId: ctx.user.id }, (tx) => listProjects(tx, company.id));
+  const { projects, overview } = await withRequestContext({ userId: ctx.user.id }, async (tx) => ({
+    projects: await listProjects(tx, company.id),
+    overview: await companyNeedsOverview(tx, { userId: ctx.user.id }, company.id),
+  }));
   const active = projects.filter((p) => p.status === "active");
+  const nextSteps = overview.perProject
+    .flatMap((x) => x.suggestions.filter((s) => s.priority === 1).map((s) => ({ s, project: x.project })))
+    .slice(0, 6);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -24,7 +31,7 @@ export default async function DashboardPage() {
         {(
           [
             ["Aktive Projekte", String(active.length), null],
-            ["Offene Anforderungen", "–", "ab Phase 4"],
+            ["Offene Anforderungen", String(overview.openCount), null],
             ["Laufende Vermittlungen", "–", "ab Phase 6"],
           ] as const
         ).map(([label, value, hint]) => (
@@ -35,6 +42,28 @@ export default async function DashboardPage() {
           </div>
         ))}
       </section>
+
+      {nextSteps.length > 0 && (
+        <section className="card space-y-4">
+          <div>
+            <h2 className="text-lg">Wichtige nächste Schritte</h2>
+            <p className="mt-1 text-sm text-muted">Aus der aktuellen Phase deiner Projekte erkannt.</p>
+          </div>
+          <ul className="divide-y divide-line">
+            {nextSteps.map(({ s, project }) => (
+              <li key={`${project.id}-${s.ruleId}`}>
+                <Link href={`/projects/${project.id}/needs`} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                  <span>
+                    <span className="text-sm text-text">{s.title}</span>
+                    <span className="block text-xs text-muted">{s.serviceCategoryName}</span>
+                  </span>
+                  <span className="text-xs text-muted">{project.title} · {project.phaseKey ? PHASE_LABELS[project.phaseKey] : ""}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="card space-y-4">
         <div className="flex items-baseline justify-between">

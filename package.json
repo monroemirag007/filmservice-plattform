@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/migrate.ts",
-    "db:create-login-role": "node --env-file-if-exists=.env.local --import tsx scripts/create-login-role.ts"
+    "db:create-login-role": "node --env-file-if-exists=.env.local --import tsx scripts/create-login-role.ts",
+    "db:rules": "node --env-file-if-exists=.env.local --import tsx scripts/sync-rules.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",

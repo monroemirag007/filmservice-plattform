@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <p className="mt-2 text-xs text-muted">Rolle: {companyRoleLabel[ctx.activeCompany.role]}</p>
         </form>
         <nav className="flex-1 space-y-0.5 px-3 py-4">
-          {nav.map((item) =>
+          {[...nav, ...(ctx.user.isPlatformAdmin ? [{ href: "/admin/rules", label: "Regelwerk (Admin)" }] : [])].map((item: { href: string; label: string; soon?: boolean }) =>
             item.soon ? (
               <span key={item.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted/50">
                 {item.label}
