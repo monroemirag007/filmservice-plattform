@@ -9,8 +9,8 @@ import { Brand } from "@/components/brand";
 const nav = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/projects", label: "Meine Projekte" },
-  { href: "/services", label: "Services", soon: true },
-  { href: "/providers", label: "Anbieter", soon: true },
+  { href: "/services", label: "Services" },
+  { href: "/providers", label: "Anbieter" },
   { href: "/inquiries", label: "Vermittlungen", soon: true },
   { href: "/settings/team", label: "Unternehmen & Team" },
   { href: "/settings/security", label: "Sicherheit" },
@@ -39,7 +39,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <p className="mt-2 text-xs text-muted">Rolle: {companyRoleLabel[ctx.activeCompany.role]}</p>
         </form>
         <nav className="flex-1 space-y-0.5 px-3 py-4">
-          {[...nav, ...(ctx.user.isPlatformAdmin ? [{ href: "/admin/rules", label: "Regelwerk (Admin)" }] : [])].map((item: { href: string; label: string; soon?: boolean }) =>
+          {[
+            ...nav,
+            ...(ctx.activeCompany.kind === "provider" ? [{ href: "/provider-profile", label: "Anbieterprofil" }] : []),
+            ...(ctx.user.isPlatformAdmin ? [{ href: "/admin/providers", label: "Anbieter verwalten (Admin)" }, { href: "/admin/rules", label: "Regelwerk (Admin)" }] : []),
+          ].map((item: { href: string; label: string; soon?: boolean }) =>
             item.soon ? (
               <span key={item.href} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted/50">
                 {item.label}

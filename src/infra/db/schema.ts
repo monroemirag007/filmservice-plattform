@@ -282,6 +282,73 @@ export const requirements = pgTable("requirements", {
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
 
+// ---------------------------------------------------------------- Anbieter (Phase 5)
+export const dataSources = pgTable("data_sources", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  kind: text("kind", { enum: ["self_service", "curated", "partner_api", "public_register"] }).notNull(),
+  originDescription: text("origin_description").notNull(),
+  usageRights: text("usage_rights").notNull(),
+  licenseUrl: text("license_url"),
+  interfaceType: text("interface_type").notNull(),
+  lastSyncAt: ts("last_sync_at"),
+  availabilityStatus: text("availability_status").notNull(),
+});
+
+export const providers = pgTable("providers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  companyId: uuid("company_id"),
+  displayName: text("display_name").notNull(),
+  description: text("description"),
+  website: text("website"),
+  contactEmail: text("contact_email"),
+  contactPhone: text("contact_phone"),
+  contactFormUrl: text("contact_form_url"),
+  verificationStatus: text("verification_status", { enum: ["unverified", "pending", "verified", "suspended"] }).notNull().default("unverified"),
+  verifiedAt: ts("verified_at"),
+  verifiedBy: uuid("verified_by"),
+  verificationBasis: text("verification_basis").array().notNull().default([]),
+  verificationEvidence: jsonb("verification_evidence").$type<Record<string, string>>().notNull().default({}),
+  verificationNote: text("verification_note"),
+  lastReviewedAt: ts("last_reviewed_at"),
+  managedBy: text("managed_by", { enum: ["self", "admin", "external"] }).notNull().default("admin"),
+  dataSourceId: uuid("data_source_id").notNull(),
+  sourceReference: text("source_reference"),
+  sourceUpdatedAt: ts("source_updated_at"),
+  isPartner: boolean("is_partner").notNull().default(false),
+  active: boolean("active").notNull().default(true),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const providerServices = pgTable(
+  "provider_services",
+  {
+    providerId: uuid("provider_id").notNull(),
+    serviceCategoryId: uuid("service_category_id").notNull(),
+    specializationNote: text("specialization_note"),
+    projectTypes: text("project_types").array().notNull().default([]),
+  },
+  (t) => [primaryKey({ columns: [t.providerId, t.serviceCategoryId] })],
+);
+
+export const providerRegions = pgTable("provider_regions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  providerId: uuid("provider_id").notNull(),
+  countryCode: char("country_code", { length: 2 }).notNull(),
+  region: text("region"),
+  remotePossible: boolean("remote_possible").notNull().default(false),
+});
+
+export const providerQualifications = pgTable("provider_qualifications", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  providerId: uuid("provider_id").notNull(),
+  title: text("title").notNull(),
+  issuer: text("issuer"),
+  validUntil: date("valid_until", { mode: "string" }),
+  evidenceUrl: text("evidence_url"),
+});
+
 // ---------------------------------------------------------------- Audit
 export const auditLog = pgTable("audit_log", {
   id: bigint("id", { mode: "number" }).primaryKey(),

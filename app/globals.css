@@ -40,6 +40,9 @@ h3 {
   font-weight: 400;
   letter-spacing: 0.01em;
   text-wrap: balance;
+  /* Lange deutsche Komposita ("Produktionsdienstleistungen") in der breiten Schrift umbrechen statt die Seite zu verbreitern */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 /* Komponentenklassen als @utility, damit sie untereinander per @apply kombinierbar sind (Tailwind 4) */

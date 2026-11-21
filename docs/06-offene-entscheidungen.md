@@ -15,6 +15,9 @@
 | 21.11.2026 | Projektfelder | Freigegeben: mehrere Genres, Budget „noch offen“, geplante Auswertung |
 | 21.11.2026 | Phase 3 | Abgenommen |
 | 21.11.2026 | Regelwerk | 34 Startregeln der Bedarfserkennung fachlich geprüft, unverändert freigegeben |
+| 21.11.2026 | Verifizierung | Fünf Pflichtkriterien: Unternehmensidentität, fachliche Qualifikation, Branchenrelevanz, rechtliche und wirtschaftliche Seriosität, professionelle Zusammenarbeit |
+| 21.11.2026 | Startbereiche | Medienrecht, Filmversicherung, Steuerberatung, Förderberatung, Equipment, Locations, Postproduktion, Produktionsdienstleister, Distribution, Film Commission |
+| 21.11.2026 | E7, E9 | Selbstregistrierung mit Freigabe; Partner nur gekennzeichnet, kein Ranking-Vorteil |
 
 ## Offen
 

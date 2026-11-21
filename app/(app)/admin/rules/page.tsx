@@ -24,8 +24,8 @@ export default async function RulesAdminPage() {
         rationale: needRules.rationaleDe,
         category: serviceCategories.nameDe,
         // Wie oft wurde die Regel übernommen / verworfen? (über alle Projekte, nur Zahlen)
-        accepted: sql<number>`(select count(*)::int from ${requirements} r where r.rule_id = ${needRules.id} and r.status <> 'dismissed')`,
-        dismissed: sql<number>`(select count(*)::int from ${requirements} r where r.rule_id = ${needRules.id} and r.status = 'dismissed')`,
+        accepted: sql<number>`(select count(*)::int from ${requirements} r where r.rule_id = need_rules.id and r.status <> 'dismissed')`,
+        dismissed: sql<number>`(select count(*)::int from ${requirements} r where r.rule_id = need_rules.id and r.status = 'dismissed')`,
       })
       .from(needRules)
       .innerJoin(serviceCategories, eq(serviceCategories.id, needRules.serviceCategoryId))

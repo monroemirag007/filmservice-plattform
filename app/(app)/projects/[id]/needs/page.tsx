@@ -100,7 +100,7 @@ export default async function NeedsPage({ params }: { params: Promise<{ id: stri
         {canEdit && (
           <section className="card space-y-3">
             <h2 className="text-lg">Aufgabe oder Anforderung anlegen</h2>
-            <ActionForm action={createRequirementAction} className="grid gap-3 sm:grid-cols-2">
+            <ActionForm action={createRequirementAction} className="grid gap-3 sm:grid-cols-2" resetOnSuccess>
               <input type="hidden" name="projectId" value={id} />
               <div className="sm:col-span-2">
                 <label className="label" htmlFor="req-title">Titel *</label>

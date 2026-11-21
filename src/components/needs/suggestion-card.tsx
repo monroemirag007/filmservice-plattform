@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { PRIORITY_LABEL } from "@/domain/needs/describe";
 import type { DetectedNeed } from "@/domain/needs/rules";
@@ -42,6 +43,9 @@ export function SuggestionCard({
           {reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>
       </details>
+      <Link href={`/providers?category=${need.serviceCategoryKey}`} className="mt-1 inline-block text-xs text-accent hover:underline">
+        Passende Anbieter →
+      </Link>
       {canEdit && (
         <ActionForm action={decideSuggestionAction} className="mt-3 flex flex-wrap gap-2">
           <input type="hidden" name="projectId" value={projectId} />
