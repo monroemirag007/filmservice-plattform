@@ -20,6 +20,10 @@
 | 21.11.2026 | E7, E9 | Selbstregistrierung mit Freigabe; Partner nur gekennzeichnet, kein Ranking-Vorteil |
 | 21.11.2026 | E8 | Nachrichtenverlauf auf der Plattform (Anbieter mit Konto); ohne Konto per E-Mail mit direktem Antwortweg |
 | 21.11.2026 | E10 | Dateifreigaben verschoben, bis der Dateispeicher (Ersatz für MinIO) gewählt ist |
+| 21.11.2026 | Phase 6 | Abgenommen |
+| 21.11.2026 | Englisch (E4, technisch) | Eigene kleine i18n-Lösung ohne Zusatzpaket (`src/i18n`): Deutsch ist Quelle, Englisch per Typ erzwungen vollständig. Übersetzt sind App-Rahmen und Dashboard; Sprachumschalter bleibt hinter `FEATURE_ENGLISH_UI=1`, bis alle Seiten übersetzt sind |
+| 21.11.2026 | Plan-Schalter | Funktionen je Plan kommen aus `plans.features` (Datenbank), Vorab-Schalter aus Umgebungsvariablen (`src/lib/features.ts`) |
+| 21.11.2026 | Skills Welle 2 | Playwright + axe-core als Browser-Tests (nutzen installiertes Microsoft Edge); Barrierefreiheit wird automatisch geprüft |
 
 ## Offen
 

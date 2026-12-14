@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Michroma } from "next/font/google";
 import "./globals.css";
+import { getLocale } from "@/i18n/server";
 
 // next/font lädt die Schriften beim Build herunter und liefert sie selbst aus:
 // Besucher stellen keine Verbindung zu Google her (DSGVO).
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
     "Organisiere dein Filmprojekt, erkenne die nächsten Schritte und finde die passenden professionellen Services und Anbieter.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${manrope.variable} ${michroma.variable}`}>
+    <html lang={await getLocale()} className={`${manrope.variable} ${michroma.variable}`}>
       <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );

@@ -90,3 +90,12 @@ export async function changeRoleAction(form: FormData) {
   );
   revalidatePath("/settings/team");
 }
+
+export async function setLocaleAction(form: FormData) {
+  const { isLocale, LOCALE_COOKIE } = await import("@/i18n/config");
+  const v = form.get("locale");
+  if (isLocale(v)) {
+    (await cookies()).set(LOCALE_COOKIE, v, { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 365 });
+  }
+  revalidatePath("/", "layout");
+}

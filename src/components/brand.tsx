@@ -16,13 +16,15 @@ export function BrandMark({ className = "h-8 w-8 shrink-0" }: { className?: stri
 }
 
 /** Logo mit Wortmarke und Claim, verlinkt auf die Startseite. */
-export function Brand({ href = "/", tagline = true }: { href?: string; tagline?: boolean }) {
+/** tagline: true = deutscher Standardtext, String = eigener (übersetzter) Text, false = keiner */
+export function Brand({ href = "/", tagline = true }: { href?: string; tagline?: boolean | string }) {
+  const claim = tagline === true ? "Betriebssystem für Filmprojekte" : tagline;
   return (
     <Link href={href} className="flex items-center gap-3">
       <BrandMark />
       <span className="leading-tight">
         <span className="block font-display text-base text-text">Cinematic Sense</span>
-        {tagline && <span className="block text-[10px] tracking-[0.25em] text-muted uppercase">Betriebssystem für Filmprojekte</span>}
+        {claim && <span className="block text-[10px] tracking-[0.25em] text-muted uppercase">{claim}</span>}
       </span>
     </Link>
   );

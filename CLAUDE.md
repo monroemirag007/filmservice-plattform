@@ -17,4 +17,6 @@ Die Skills in `.agents/skills` sind Hilfen, diese Regeln gehen vor:
 
 - Tests: `npm test` (PGlite) · gegen Docker-Postgres: `TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/filmservice_test npm test`
 - `npm run typecheck` · `npm run build`
+- Browser-Tests (Barrierefreiheit, WCAG 2.1 AA): Dev-Server starten, dann `npm run test:e2e`. Angemeldete Seiten nur mit `E2E_EMAIL`/`E2E_PASSWORD` eines lokalen Testkontos ohne 2FA-Pflicht (Werte nie ins Repo).
+- Texte der Oberfläche: neue Texte in `src/i18n/messages/de.ts` anlegen und in `en.ts` spiegeln (Typecheck und `tests/dashboard.test.ts` prüfen Vollständigkeit).
 - Lokal: `docker compose up -d` → `npm run db:migrate` → `npm run dev` (Mails: http://localhost:8025)

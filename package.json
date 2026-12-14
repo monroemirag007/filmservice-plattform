@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/migrate.ts",
     "db:create-login-role": "node --env-file-if-exists=.env.local --import tsx scripts/create-login-role.ts",
     "db:rules": "node --env-file-if-exists=.env.local --import tsx scripts/sync-rules.ts"
@@ -31,7 +32,9 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@electric-sql/pglite": "^0.3.11",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.1.16",
     "@types/node": "^24.9.1",
     "@types/nodemailer": "^7.0.2",

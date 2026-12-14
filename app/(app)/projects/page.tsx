@@ -3,6 +3,7 @@ import { getAppContext } from "@/lib/session";
 import { withRequestContext } from "@/infra/db/context";
 import { listProjects } from "@/domain/projects/service";
 import { canManageMembers } from "@/domain/access/policies";
+import { getCompanyPlan } from "@/domain/plans/service";
 import { BUDGET_BANDS, PHASE_KEYS, PHASE_LABELS, PROJECT_STATUS, PROJECT_TYPES, countryName, labelOf } from "@/domain/projects/catalog";
 
 export const metadata = { title: "Meine Projekte" };
@@ -17,7 +18,10 @@ const statusStyle: Record<string, string> = {
 export default async function ProjectsPage() {
   const { user, activeCompany } = await getAppContext();
   const company = activeCompany!;
-  const projects = await withRequestContext({ userId: user.id }, (tx) => listProjects(tx, company.id));
+  const { projects, plan } = await withRequestContext({ userId: user.id }, async (tx) => ({
+    projects: await listProjects(tx, company.id),
+    plan: await getCompanyPlan(tx, company.id),
+  }));
   const canCreate = canManageMembers(company.role);
 
   return (
@@ -27,7 +31,12 @@ export default async function ProjectsPage() {
           <p className="text-sm text-muted">{company.name}</p>
           <h1 className="text-2xl">Meine Projekte</h1>
         </div>
-        {canCreate && <Link href="/projects/new" className="btn-primary">+ Neues Projekt</Link>}
+        {canCreate && !plan.atLimit && <Link href="/projects/new" className="btn-primary">+ Neues Projekt</Link>}
+        {canCreate && plan.atLimit && (
+          <p className="max-w-xs text-xs text-warn sm:text-right">
+            Plan {plan.name}: {plan.activeProjects} von {plan.features.maxActiveProjects} aktiven Projekten. Schließe oder pausiere ein Projekt, um ein neues zu starten.
+          </p>
+        )}
       </header>
 
       {projects.length === 0 ? (

@@ -213,3 +213,42 @@ export async function companyNeedsOverview(tx: Tx, ctx: Ctx, companyId: string) 
   }
   return { openCount: open?.n ?? 0, perProject };
 }
+
+/**
+ * Für das Dashboard: offene Anforderungen und Aufgaben aller aktiven Projekte, die Aufmerksamkeit brauchen –
+ * überfällig, bald fällig (14 Tage) oder mir zugewiesen. Sortiert nach Frist, ohne Frist zuletzt.
+ */
+export async function attentionItems(tx: Tx, ctx: Ctx, companyId: string, today = new Date().toISOString().slice(0, 10)) {
+  const soon = new Date(`${today}T00:00:00Z`);
+  soon.setUTCDate(soon.getUTCDate() + 14);
+  const horizon = soon.toISOString().slice(0, 10);
+  const rows = await tx
+    .select({
+      id: requirements.id,
+      title: requirements.title,
+      status: requirements.status,
+      dueDate: requirements.dueDate,
+      assigneeUserId: requirements.assigneeUserId,
+      serviceCategoryName: serviceCategories.nameDe,
+      projectId: projects.id,
+      projectTitle: projects.title,
+    })
+    .from(requirements)
+    .innerJoin(projects, eq(projects.id, requirements.projectId))
+    .leftJoin(serviceCategories, eq(serviceCategories.id, requirements.serviceCategoryId))
+    .where(
+      and(
+        eq(projects.companyId, companyId),
+        eq(projects.status, "active"),
+        inArray(requirements.status, ["open", "in_progress"]),
+        sql`(${requirements.dueDate} <= ${horizon} or ${requirements.assigneeUserId} = ${ctx.userId})`,
+      ),
+    )
+    .orderBy(sql`${requirements.dueDate} asc nulls last`, asc(requirements.createdAt))
+    .limit(50);
+  return rows.map((r) => ({
+    ...r,
+    overdue: r.dueDate !== null && r.dueDate < today,
+    mine: r.assigneeUserId === ctx.userId,
+  }));
+}

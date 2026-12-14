@@ -1,7 +1,7 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
 
-export function SignOutButton({ className }: { className?: string }) {
+export function SignOutButton({ className, label = "Abmelden" }: { className?: string; label?: string }) {
   return (
     <button
       type="button"
@@ -11,7 +11,7 @@ export function SignOutButton({ className }: { className?: string }) {
         window.location.href = "/login";
       }}
     >
-      Abmelden
+      {label}
     </button>
   );
 }
