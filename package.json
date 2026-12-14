@@ -23,7 +23,7 @@
     "better-auth": "^1.7.25",
     "drizzle-orm": "^0.45.2",
     "next": "^16.0.1",
-    "nodemailer": "^7.0.10",
+    "nodemailer": "^10.6.7",
     "postgres": "^3.4.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -37,12 +37,11 @@
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.1.16",
     "@types/node": "^24.9.1",
-    "@types/nodemailer": "^7.0.2",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "tailwindcss": "^4.1.16",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.12"
   }
 }
